@@ -13,5 +13,6 @@
         <a href="index.php">Index</a>
         <a href="creer.php">Créer</a>
         <a href="combat.php">Combat</a>
+        <a href="classement.php">Classement</a>
     </header>
     <!-- Début du main -->
