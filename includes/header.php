@@ -12,6 +12,5 @@
     <header>
         <a href="index.php">Index</a>
         <a href="creer.php">Créer</a>
-        <a href="liste.php">Liste</a>
     </header>
     <!-- Début du main -->
