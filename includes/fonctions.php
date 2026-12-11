@@ -70,3 +70,35 @@ function getClassePv(string $classe): int
         default => 100,
     };
 }
+
+function recupererPersonnage(int $id, PDO $pdo): array|false
+{
+    $stmt = $pdo->prepare('SELECT * FROM personnages WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    return $stmt->fetch();
+}
+
+function validerCombat(int $p1, int $p2, PDO $pdo): array
+{
+    $player1 = recupererPersonnage($p1, $pdo);
+    $player2 = recupererPersonnage($p2, $pdo);
+
+    $erreurs = [];
+
+    if ($player1 === false) {
+        $erreurs['p1'] = 'Veuillez choisir un joueur valide';
+    }
+
+    if ($player2 === false) {
+        $erreurs['p2'] = 'Veuillez choisir un joueur valide';
+    } elseif ($player1 === $player2) {
+        $erreurs['p2'] = 'Veuillez séléctionnez un joueur différent du premier';
+    }
+
+    return $erreurs;
+}
+
+function combatre(): void
+{
+
+}

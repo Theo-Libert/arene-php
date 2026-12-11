@@ -12,5 +12,6 @@
     <header>
         <a href="index.php">Index</a>
         <a href="creer.php">Créer</a>
+        <a href="combat.php">Combat</a>
     </header>
     <!-- Début du main -->
