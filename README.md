@@ -12,7 +12,7 @@
 
 ## Bonus réalisés
 
-- [ ] Modifier un personnage (modifier.php : formulaire pré-rempli, puis UPDATE)
+- [x] Modifier un personnage (modifier.php : formulaire pré-rempli, puis UPDATE)
 - [ ] Historique des combats (table combats + page historique.php avec les noms)
 - [ ] Classement (classement.php : tri par victoires décroissantes, top 3 mis en valeur)
 - [ ] Rendu soigné (CSS commun, couleurs par classe, journal de combat lisible)

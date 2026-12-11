@@ -23,7 +23,7 @@ $persos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <th>Attaque</th>
                     <th>Défense</th>
                     <th>Victoires</th>
-                    <th>Supprimer</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -33,10 +33,11 @@ $persos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     foreach ($personnage as $key => $value) {
                         if ($key === 'id') {
                             echo "
-                            <td>
+                            <td class='action'>
+                                <a href='modifier.php?id=" . e($value) . "'><button>✏️</button></a>
                                 <form action='supprimer.php' method='post'>
                                     <input type='hidden' name='id' value='" . e($value) . "'>
-                                    <button type='submit' onclick=\"return confirm('Supprimer ?')\">❌</button>
+                                    <button type='submit' onclick=\"return confirm('Supprimer ?')\">🗑️</button>
                                 </form>
                             </td>
                             ";

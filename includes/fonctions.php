@@ -29,7 +29,7 @@ function e(string|int $texte): string
     return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
 }
 
-function validerPersonnage(array $erreurs, $nom, string $classe, int $attaque, int $defense, array $personnage): array
+function validerPersonnage(array $erreurs, $nom, string $classe, int $attaque, int $defense, array $personnage, string $oldNom = ''): array
 {
     // Validation de chaque champ
     if (mb_strlen($nom) < 3 || mb_strlen($nom) > 20) {
@@ -38,7 +38,9 @@ function validerPersonnage(array $erreurs, $nom, string $classe, int $attaque, i
 
     foreach ($personnage as $key) {
         $key['nom'] = mb_strtolower($key['nom']);
-        if (in_array(mb_strtolower($nom), $key, true)) {
+        if (mb_strtolower($nom) === mb_strtolower($oldNom)) {
+            break;
+        } elseif (in_array(mb_strtolower($nom), $key, true)) {
             $erreurs['nom'] = "Le nom est déjà présent dans la liste.";
             break;
         }

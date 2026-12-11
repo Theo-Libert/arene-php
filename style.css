@@ -84,3 +84,14 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+.action {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+.action button {
+    border-radius: 20%;
+    margin: 3px;
+}

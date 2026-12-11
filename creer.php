@@ -2,8 +2,6 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/fonctions.php';
-$pageTitle = "Créer";
-require_once __DIR__ . '/includes/header.php';
 
 // Code de la page
 
@@ -25,7 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
-;
+
+$pageTitle = "Créer";
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <main>
