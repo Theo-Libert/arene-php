@@ -7,7 +7,7 @@
 - [x] Exo 1 : Créer la base arene et centraliser la connexion
 - [x] Exo 2 : Afficher la liste des personnages depuis la base
 - [x] Exo 3 : Enregistrer le formulaire de création en base (INSERT)
-- [ ] Exo 4 : Ajouter un bouton de suppression (DELETE)
+- [x] Exo 4 : Ajouter un bouton de suppression (DELETE)
 - [ ] Exo 5 : Lancer un combat depuis la base et compter les victoires
 
 ## Bonus réalisés

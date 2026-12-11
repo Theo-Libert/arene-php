@@ -6,7 +6,7 @@ $pageTitle = "Accueil";
 require_once __DIR__ . '/includes/header.php';
 
 
-$stmt = $pdo->query('SELECT nom, classe, pv, attaque, defense, victoires FROM personnages ORDER BY nom');
+$stmt = $pdo->query('SELECT nom, classe, pv, attaque, defense, victoires, id FROM personnages ORDER BY nom');
 $persos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -27,18 +27,24 @@ $persos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </tr>
             </thead>
             <tbody>
-                <?php $i = 0;
+                <?php 
                 foreach ($persos as $personnage) {
                     echo "<tr>";
                     foreach ($personnage as $key => $value) {
-                        echo "<td>" . e($value) . "</td>";
+                        if ($key === 'id') {
+                            echo "
+                            <td>
+                                <form action='supprimer.php' method='post'>
+                                    <input type='hidden' name='id' value='" . e($value) . "'>
+                                    <button type='submit' onclick=\"return confirm('Supprimer ?')\">❌</button>
+                                </form>
+                            </td>
+                            ";
+                        } else {
+                            echo "<td>" . e($value) . "</td>";
+                        }
                     }
-                    // TODO : Finir le btn de delete a l'exo 4
-                    echo "<td>
-                    <form action='liste.php' method='post'><button type='submit'>❌</button></form>
-                    </td>";
                     echo "</tr>";
-                    $i++;
                 } ?>
             </tbody>
         </table>
