@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
-// TODO : Importé d'un autre projet, vérifier si c'est bien le bon et correspond au projet
 
 class Personnage
 {
     public function __construct(
+        private int $id,
         private string $nom,
-        private string $classe,
         private int $pv,
         private int $attaque,
         private int $defense,
+        private int $victoires,
         private bool $critique = false,
     ) {
     }
@@ -42,14 +42,14 @@ class Personnage
     }
 
     // Getter
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
     public function getNom(): string
     {
         return $this->nom;
-    }
-
-    public function getClasse(): string
-    {
-        return $this->classe;
     }
 
     public function getPv(): int

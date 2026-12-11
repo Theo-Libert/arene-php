@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . "/../config.php";
 require_once __DIR__ . "/../classes/Database.php";
+require_once __DIR__ . "/../classes/Personnage.php";
+require_once __DIR__ . "/../classes/Guerrier.php";
+require_once __DIR__ . "/../classes/Mage.php";
 
 // Différentes classes possibles
 const CLASSES = ['Guerrier', 'Mage'];
@@ -78,11 +81,8 @@ function recupererPersonnage(int $id, PDO $pdo): array|false
     return $stmt->fetch();
 }
 
-function validerCombat(int $p1, int $p2, PDO $pdo): array
+function validerCombat(array|false $player1, array|false $player2): array
 {
-    $player1 = recupererPersonnage($p1, $pdo);
-    $player2 = recupererPersonnage($p2, $pdo);
-
     $erreurs = [];
 
     if ($player1 === false) {
@@ -98,7 +98,28 @@ function validerCombat(int $p1, int $p2, PDO $pdo): array
     return $erreurs;
 }
 
-function combatre(): void
+// Fonction du cours
+function hydrater(array $l): Personnage
 {
+    $args = [
+        $l['id'],
+        $l['nom'],
+        $l['pv'],
+        $l['attaque'],
+        $l['defense'],
+        $l['victoires']
+    ];
+    return match ($l['classe']) {
+        'Guerrier' => new Guerrier(...$args),
+        'Mage' => new Mage(...$args),
+        default => throw new ValueError('Classe inconnue'),
+    };
+}
 
+function vainqueur(Personnage $gagnant, PDO $pdo): void
+{
+    $stmt = $pdo->prepare(
+        'UPDATE personnages SET victoires = victoires + 1 WHERE id = :id'
+    );
+    $stmt->execute(['id' => $gagnant->getId()]);
 }
