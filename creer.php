@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . '/includes/fonctions.php';
 $pageTitle = "Créer";
 require_once __DIR__ . '/includes/header.php';
@@ -7,22 +9,19 @@ require_once __DIR__ . '/includes/header.php';
 
 $nom = trim($_POST["nom"] ?? '');
 $classe = trim($_POST['classe'] ?? '');
-$attaque = (int) trim($_POST['attaque'] ?? 0);
-$defense = (int) trim($_POST['defense'] ?? 0);
-
-// Mise en forme du nom
-$nom = ucwords(mb_strtolower($nom));
-
-$envoye = false;
+$attaque = (int) trim($_POST['attaque'] ?? '0');
+$defense = (int) trim($_POST['defense'] ?? '0');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $erreurs = validerPersonnage($erreurs, $nom, $classe, $attaque, $defense);
+    $stmt = $pdo->query('SELECT nom FROM personnages');
+    $personnages = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $erreurs = validerPersonnage($erreurs, $nom, $classe, $attaque, $defense, $personnages);
 
     // Aucune erreur : formulaire valide
     if (empty($erreurs)) {
-        $envoye = true;
-        $_SESSION['personnages'][] = ['nom' => $nom, 'classe' => $classe, 'attaque' => $attaque, 'defense' => $defense];
-        header('Location: liste.php');
+        $stmt = $pdo->prepare('INSERT INTO personnages (nom, classe, pv, attaque, defense) VALUES (:nom, :classe, :pv, :attaque, :defense)');
+        $stmt->execute(['nom' => $nom, 'classe' => $classe, 'pv' => getClassePv($classe), 'attaque' => $attaque, 'defense' => $defense]);
+        header('Location: index.php');
         exit;
     }
 }

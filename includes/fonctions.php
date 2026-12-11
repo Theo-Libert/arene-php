@@ -26,21 +26,23 @@ function e(string|int $texte): string
     return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
 }
 
-function validerPersonnage(array $erreurs, $nom, string $classe, int $attaque, int $defense): array
+function validerPersonnage(array $erreurs, $nom, string $classe, int $attaque, int $defense, array $personnage): array
 {
     // Validation de chaque champ
     if (mb_strlen($nom) < 3 || mb_strlen($nom) > 20) {
         $erreurs['nom'] = "Le nom doit faire entre 3 et 20 caractères.";
     }
-    foreach ($_SESSION['personnages'] as $key) {
-        if (in_array($nom, $key, true)) {
+
+    foreach ($personnage as $key) {
+        $key['nom'] = mb_strtolower($key['nom']);
+        if (in_array(mb_strtolower($nom), $key, true)) {
             $erreurs['nom'] = "Le nom est déjà présent dans la liste.";
             break;
         }
     }
 
     if (!in_array($classe, CLASSES, true)) {
-        $erreurs['classe'] = "Choisissez un sujet dans la liste.";
+        $erreurs['classe'] = "Choisissez une classe dans la liste.";
     }
 
     if ($attaque < 0 || $attaque > 20) {
@@ -58,4 +60,13 @@ function validerPersonnage(array $erreurs, $nom, string $classe, int $attaque, i
     }
 
     return $erreurs;
+}
+
+function getClassePv(string $classe): int
+{
+    return match ($classe) {
+        'Guerrier' => 120,
+        'Mage' => 80,
+        default => 100,
+    };
 }

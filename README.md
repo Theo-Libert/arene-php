@@ -6,7 +6,7 @@
 
 - [x] Exo 1 : Créer la base arene et centraliser la connexion
 - [x] Exo 2 : Afficher la liste des personnages depuis la base
-- [ ] Exo 3 : Enregistrer le formulaire de création en base (INSERT)
+- [x] Exo 3 : Enregistrer le formulaire de création en base (INSERT)
 - [ ] Exo 4 : Ajouter un bouton de suppression (DELETE)
 - [ ] Exo 5 : Lancer un combat depuis la base et compter les victoires
 
@@ -19,7 +19,7 @@
 
 ## Règles choisies (exo 3)
 
-- Nom : 3 à 20 caractères.
+- Nom : 3 à 20 caractères (unique).
 - Classe : Guerrier ou Mage.
 - Attaque et défense choisies par l'utilisateur (chacune entre 0 et 20), total exactement 20.
 - PV fixés selon la classe : guerrier = 120, mage = 80.
